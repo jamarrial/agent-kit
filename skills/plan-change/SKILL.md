@@ -20,11 +20,19 @@ In the notes folder, read `00-index.md` and `intent.md`. Read the titles in `dec
 
 If the notes folder is not reachable in this session, say so and stop.
 
-## 3. State the goal
+## 3. Establish the starting state
+
+A plan describes a change from what exists, so find out what exists.
+
+Look in the notes folder's `state/` folder for a note on this area. If there is none, or the newest one is older than the last commit that touched this area, use the `take-stock` skill for this area first.
+
+Read the state note. Anything it marks as partly built, built differently or left over is part of this plan: the steps must say what happens to each.
+
+## 4. State the goal
 
 Write the goal as one sentence. If the request conflicts with `intent.md` or with an accepted decision, say so now, name the conflict, and ask how to proceed.
 
-## 4. List the assumptions
+## 5. List the assumptions
 
 List every assumption the plan rests on. Mark each one:
 
@@ -32,33 +40,34 @@ List every assumption the plan rests on. Mark each one:
 - **unverified**: you believe it but have not checked
 - **asked**: you are asking the user
 
-An assumption about what the user wants is never "verified" unless the user or `intent.md` says it.
+An assumption about what the user wants is never "verified" unless the user or `intent.md` says it. An assumption about what exists is "verified" only by the state note or by a file you opened.
 
-## 5. Ask, at most three questions
+## 6. Ask, at most three questions
 
 Ask only questions whose answer would change the plan. Wait for the answers before going on. If nothing would change the plan, ask nothing.
 
-## 6. Write the plan note
+## 7. Write the plan note
 
-Write it to `plans/YYYY-MM-DD-short-title.md` in the notes folder, with these five parts:
+Write it to `plans/YYYY-MM-DD-short-title.md` in the notes folder, with these six parts:
 
 1. **Goal**: the one sentence
-2. **Out of scope**: what this change deliberately leaves alone
-3. **Assumptions**: the marked list
-4. **Steps**: numbered, each naming the files it touches
-5. **Verification**: the verify command from the project profile, plus anything specific to this change
+2. **Starting state**: the state note it rests on, and the three facts from it that shape this plan
+3. **Out of scope**: what this change deliberately leaves alone
+4. **Assumptions**: the marked list
+5. **Steps**: numbered, each naming the files it touches. Existing work is kept, changed or removed by a named step, never silently replaced
+6. **Verification**: the verify command from the project profile, plus anything specific to this change
 
-## 7. Get it reviewed
+## 8. Get it reviewed
 
 Delegate to the `agent-kit:scope-guard` subagent. Give it the path to the plan note. Append its findings to the note under a **Review** heading, unchanged.
 
-## 8. Stop
+## 9. Stop
 
 Tell the user where the plan note is, summarise it in three lines, and report the reviewer's verdict. Wait for approval before any code changes.
 
 ## Done when
 
-- The plan note exists in the notes folder with all five parts
+- The plan note exists in the notes folder with all six parts, and names the state note it rests on
 - Every assumption carries one of the three marks
 - The reviewer's findings are in the note
 - No file outside the notes folder was changed

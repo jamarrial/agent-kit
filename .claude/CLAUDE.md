@@ -1,6 +1,6 @@
 # agent-kit
 
-A Claude Code plugin: skills, read-only reviewer subagents and hooks that work on any Python service. This repo is the product. It is not part of any application.
+A Claude Code plugin: skills, read-only reviewer subagents and hooks that work on any software project, in Python or TypeScript. This repo is the product. It is not part of any application.
 
 ## Layout
 
@@ -14,7 +14,7 @@ A Claude Code plugin: skills, read-only reviewer subagents and hooks that work o
 
 ## How this repo reaches its users
 
-Projects install this plugin from this Git repository. The manifest sets no `version`, so Claude Code uses the commit as the version. **Only commits that land on the kit's default branch reach consumers..**
+Projects install this plugin from this Git repository. The manifest sets no `version`, so Claude Code uses the commit as the version. **Every commit on the default branch is a release that reaches every consuming project at its next session.**
 
 - Never commit unfinished work to the default branch. Work on a branch.
 - Test a branch from inside a real project with `claude --plugin-dir <path to this repo>`.
@@ -46,3 +46,6 @@ Design notes, decisions and plans for the kit live in the `agent-kit` folder of 
 - Rebuild: none
 - Layer order: none
 - Notes folder: `agent-kit`
+- Reference: none
+- Release: none. Every commit on the default branch is the release.
+- Docs: pages in `README.md` only. Check: none. Generate: none. Stale: none. Conventions: the **What is in it** table in `README.md` lists every skill and reviewer, and is updated in the same commit that adds or changes one.

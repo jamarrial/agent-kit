@@ -25,6 +25,7 @@ The path to a plan note. If you were not given one, say so and stop.
 4. **Assumptions.** Does every assumption carry a mark? Flag any assumption about what the user wants that is marked verified without a source.
 5. **Sequence.** Does any step belong to a later stage of the build order than the project has reached?
 6. **Verification.** Can the verification be run as written, and would it fail if the change were wrong?
+7. **Starting state.** Does the plan name the state note it rests on? Does every item that note marks partly built, built differently or left over have a step that keeps, changes or removes it? Flag any step that would rebuild something the state note says already exists.
 
 ## What to return
 

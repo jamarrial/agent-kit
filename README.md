@@ -1,14 +1,24 @@
 # agent-kit
 
-Skills and read-only reviewers for building Python services with Claude Code. Nothing in here knows about any one project.
+Skills and read-only reviewers for building software with Claude Code: planning, documentation, code descriptions and releases. Nothing in here knows about any one project.
 
 ## What is in it
 
 | Kind | Name | Use it to |
 | --- | --- | --- |
-| Skill | `plan-change` | Write a short plan, with assumptions marked, before a multi-file change |
+| Skill | `take-stock` | Establish what is actually built before planning or building. Writes a dated state note |
+| Skill | `plan-change` | Write a short plan from that state, with assumptions marked, before a multi-file change |
 | Skill | `check-library` | Check a library's current documentation before writing code that calls it. Uses the Context7 server if the session has one |
 | Skill | `record-decision` | Record a settled choice between real alternatives as a numbered decision note |
+| Skill | `write-doc` | Write one new documentation page for one reader, with every fact read from the code |
+| Skill | `sync-docs` | Bring the documentation up to date at the end of a change |
+| Skill | `describe-code` | Write the docstrings, field and parameter descriptions, route summaries and TSDoc comments that reference pages are generated from. Python and TypeScript |
+| Skill | `note-change` | Write one change record per effect a reader can notice, at the end of a change |
+| Skill | `write-release-notes` | Write the release notes page for one version from its change records |
+| Skill | `cut-release` | Prepare a release: check, compile records, set the version, tag locally. Runs only when you type it, and never pushes |
+| Subagent | `release-reviewer` | Judge whether a release is ready and report what blocks it. Read-only |
+| Subagent | `docs-auditor` | Compare the documentation with the code and report the differences. Read-only |
+| Subagent | `api-reviewer` | Review routes and service functions for layering, access, contract and scaling. Read-only |
 | Subagent | `scope-guard` | Review that plan against the project's intent, decisions and build order |
 
 ## Use it in a project
@@ -61,9 +71,22 @@ The kit holds procedures. The project holds facts. Each skill reads a **Project 
 - Rebuild: `<the command that rebuilds from zero>`
 - Layer order: `<which folders may call which>`
 - Notes folder: `<name of the notes folder added to the session>`
+- Docs: pages in `<folder>`. Check: `<command>`. Generate: `<command>`. Stale: `<command>`. Conventions: `<page>`.
+- Reference: standards in `<page>`. Lint: `<command>`. Types: `<command>`.
+- Release: records in `<folder>`. Conventions: `<page>`.
 ```
 
-The notes folder is expected to contain `00-index.md`, `intent.md`, `decisions/` and `plans/`. A `reference/` folder with one card per library is optional; `check-library` reads it when present.
+| Line | Read by |
+| --- | --- |
+| Verify, Notes folder | Every skill |
+| Layer order | `plan-change`, `api-reviewer` |
+| Docs | `write-doc`, `sync-docs`, `docs-auditor` |
+| Reference | `describe-code` |
+| Release | `note-change`, `write-release-notes`, `cut-release`, `release-reviewer` |
+
+A command may be given as `none`. A skill whose line is missing says so and stops, so a project adopts these one at a time.
+
+The notes folder is expected to contain `00-index.md`, `intent.md`, `decisions/` and `plans/`. `take-stock` adds `state/`. A `reference/` folder with one card per library is optional; `check-library` reads it when present.
 
 `check-library` works best with the Context7 server connected. Add it to the project's `.mcp.json`:
 
