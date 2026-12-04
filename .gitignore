@@ -1,0 +1,9 @@
+.claude/settings.local.json
+.DS_Store
+.idea/
+.venv/
+.env
+mlflow.db
+mlruns/
+mlartifacts/
+__pycache__/

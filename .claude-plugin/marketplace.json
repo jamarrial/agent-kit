@@ -1,0 +1,13 @@
+{
+  "name": "agent-kit-catalog",
+  "owner": {
+    "name": "YOUR NAME"
+  },
+  "description": "Generalizable skills and read-only reviewers for building Python services with Claude Code",
+  "plugins": [
+    {
+      "name": "agent-kit",
+      "source": "./"
+    }
+  ]
+}

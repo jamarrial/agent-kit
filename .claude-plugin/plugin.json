@@ -1,0 +1,7 @@
+{
+  "name": "agent-kit",
+  "description": "Generalizable skills and read-only reviewers for building Python services with Claude Code",
+  "author": {
+    "name": "YOUR NAME"
+  }
+}
