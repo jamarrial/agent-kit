@@ -7,6 +7,8 @@ Skills and read-only reviewers for building Python services with Claude Code. No
 | Kind | Name | Use it to |
 | --- | --- | --- |
 | Skill | `plan-change` | Write a short plan, with assumptions marked, before a multi-file change |
+| Skill | `check-library` | Check a library's current documentation before writing code that calls it. Uses the Context7 server if the session has one |
+| Skill | `record-decision` | Record a settled choice between real alternatives as a numbered decision note |
 | Subagent | `scope-guard` | Review that plan against the project's intent, decisions and build order |
 
 ## Use it in a project
@@ -61,4 +63,14 @@ The kit holds procedures. The project holds facts. Each skill reads a **Project 
 - Notes folder: `<name of the notes folder added to the session>`
 ```
 
-The notes folder is expected to contain `00-index.md`, `intent.md`, `decisions/` and `plans/`.
+The notes folder is expected to contain `00-index.md`, `intent.md`, `decisions/` and `plans/`. A `reference/` folder with one card per library is optional; `check-library` reads it when present.
+
+`check-library` works best with the Context7 server connected. Add it to the project's `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "context7": { "type": "http", "url": "https://mcp.context7.com/mcp" }
+  }
+}
+```
