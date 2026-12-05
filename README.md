@@ -15,6 +15,7 @@ Skills and read-only reviewers for building software with Claude Code: planning,
 | Skill | `describe-code` | Write the docstrings, field and parameter descriptions, route summaries and TSDoc comments that reference pages are generated from. Python and TypeScript |
 | Skill | `note-change` | Write one change record per effect a reader can notice, at the end of a change |
 | Skill | `commit-change` | Stage and commit one finished change, file by file, with a message that follows the seven rules of a good commit message. Runs when you ask for a commit |
+| Skill | `open-pull-request` | Push the current branch and open a pull request with the GitHub CLI, with a four-part description. Runs only when you type it, waits for your yes before it pushes, and never merges |
 | Skill | `write-release-notes` | Write the release notes page for one version from its change records |
 | Skill | `cut-release` | Prepare a release: check, compile records, set the version, tag locally. Runs only when you type it, and never pushes |
 | Subagent | `release-reviewer` | Judge whether a release is ready and report what blocks it. Read-only |
@@ -82,14 +83,18 @@ The kit holds procedures. The project holds facts. Each skill reads a **Project 
 | --- | --- |
 | Verify, Notes folder | Every skill |
 | Layer order | `plan-change`, `api-reviewer` |
-| Docs | `write-doc`, `sync-docs`, `docs-auditor` |
+| Docs | `write-doc`, `sync-docs`, `docs-auditor`, `open-pull-request` (optional) |
 | Reference | `describe-code` |
-| Release | `note-change`, `write-release-notes`, `cut-release`, `release-reviewer` |
-| Git | `commit-change` |
+| Release | `note-change`, `write-release-notes`, `cut-release`, `release-reviewer`, `open-pull-request` (optional) |
+| Git | `commit-change`, `open-pull-request` |
 
 A command may be given as `none`. A skill whose line is missing says so and stops, so a project adopts these one at a time.
 
 The Git line has five parts. The default branch is the branch that pull requests merge into. The remote is the one that branches are pushed to. Direct commits to the default branch are `allowed` or `not allowed`. Never stage lists paths or patterns that must not be committed, beyond the secrets and local-settings files that are always refused. Conventions names a page that gives the form of issue references, any rule for pull request titles, and whether pull requests open as drafts; `none` uses the skills' defaults.
+
+A skill marked optional beside a line works without that line and says in its output that the project has none.
+
+`open-pull-request` needs the GitHub CLI, signed in, and a remote on GitHub. The Git line binds `commit-change` and `open-pull-request`. `cut-release` makes its release commit on the default branch whatever the line says, and only you can start it.
 
 The notes folder is expected to contain `00-index.md`, `intent.md`, `decisions/` and `plans/`. `take-stock` adds `state/`. A `reference/` folder with one card per library is optional; `check-library` reads it when present.
 
