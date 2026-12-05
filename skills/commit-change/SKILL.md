@@ -97,9 +97,15 @@ Three more rules:
 - Put issue references at the bottom, after an empty line, in the form the conventions page gives. With no conventions page, write one line per issue: `Resolves: #123` for an issue this commit closes, `See also: #456` for one it relates to. Reference only issues that the arguments, the user or the plan named.
 - If the conventions page gives a form for the subject, follow it within the limits above.
 
-## 10. Leave attribution to Claude Code
+## 10. Leave attribution to the session
 
-Do not write an attribution or co-author line of your own, and do not remove one. Claude Code's `attribution` setting and the user's own instructions decide whether such a line is added. If one is added, it goes in the last block of the message, after the issue references.
+This skill has no rule of its own about attribution or co-author lines. Do what the session says:
+
+- If Claude Code's instructions for this session give a line to end commit messages with, add exactly that line, in the last block of the message, after the issue references.
+- If the user's or the project's instructions say to leave such a line out, or to use a different one, they take precedence.
+- If the session says nothing about it, add nothing.
+
+Never invent such a line, and never drop one the session calls for.
 
 ## 11. Check the message as public text
 
