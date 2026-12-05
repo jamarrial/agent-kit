@@ -43,12 +43,14 @@ Read the commits on the branch that the default branch lacks, and the changes th
 
 **Title.** One line, by the rules for the subject of a commit message: a command that completes "If applied, this pull request will ...", a capital first letter, no full stop at the end, 72 characters at most. If the branch has one commit, use its subject. If the conventions page gives a rule for titles, follow it.
 
-**Description.** Four parts, under these headings, in this order:
+**Description.** Keep it short: a reviewer should read all of it in under a minute. State what is changing and what it does. Leave out what was missing before, the history of the work, and how the work was done.
 
-1. **What changed and why.** The change in the reader's terms, and the reason for it. Not a list of commits.
-2. **How it was verified.** The verify command and its result from step 3. Then anything else that was run in this session, and what was not verified. State only what was run.
-3. **Documentation and change records.** The pages under the docs folder and the records under the records folder that this branch changed. If it changed none, say "none". If the profile has no Docs line or no Release line, say that the project has no such line.
-4. **Look at first.** What the user gave in the arguments, then anything in the change that is risky, unfinished or surprising. If there is nothing, say so.
+Four parts, under these headings, in this order. No part is longer than three bullets or three sentences:
+
+1. **What changed and why.** What is added, changed or removed, and what it does. One bullet per thing. Give the reason in a clause, and only when it is not obvious.
+2. **How it was verified.** One line for the verify command and its result from step 3. One line for anything else that was run in this session. One line for what was not verified. State only what was run.
+3. **Documentation and change records.** The names of the pages under the docs folder and the records under the records folder that this branch changed, or "none". If the profile has no Docs line or no Release line, say so in a few words.
+4. **Look at first.** What the user gave in the arguments, then anything risky or unfinished, one line each. If there is nothing, say so.
 
 Put issue references at the end of the description, in the form the conventions page gives. With no conventions page, write one line per issue: `Resolves: #123`. Reference only issues that the arguments, the user or the commits name.
 
@@ -98,6 +100,7 @@ Give the link that `gh` printed. Do not merge.
 - The user said yes to what was shown, before anything was pushed
 - The branch is on the remote, and was pushed without force
 - One open pull request exists for the branch, and its link was reported
-- A new description has the four parts, and "How it was verified" states only what was run
+- A new description has the four parts, none longer than three bullets or sentences, and says nothing about what was missing before
+- "How it was verified" states only what was run
 - The title and the description hold no path on this machine and no reference to the notes folder
 - Nothing was merged
