@@ -20,7 +20,7 @@ If none holds, say so and stop. Stage nothing.
 
 ## 2. Read the project profile
 
-Open the project's `CLAUDE.md` and read the **Verify**, **Notes folder** and **Git** lines in the **Project profile** section. The Git line gives the default branch, the remote, whether direct commits to the default branch are allowed, the paths never to stage, and the conventions page. If the conventions page is not `none`, read it.
+Open the project's `CLAUDE.md`, which is at the project's root or in its `.claude` folder, and read the **Verify**, **Notes folder** and **Git** lines in the **Project profile** section. The Git line gives the default branch, the remote, whether direct commits to the default branch are allowed, the paths never to stage, and the conventions page. If the conventions page is not `none`, read it.
 
 If one of the three lines is missing, say which and stop.
 
