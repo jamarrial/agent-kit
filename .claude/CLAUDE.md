@@ -48,4 +48,5 @@ Design notes, decisions and plans for the kit live in the `agent-kit` folder of 
 - Notes folder: `agent-kit`
 - Reference: none
 - Release: none. Every commit on the default branch is the release.
+- Git: default branch `main`. Remote: `origin`. Direct commits to the default branch: not allowed. Never stage: none. Conventions: none.
 - Docs: pages in `README.md` only. Check: none. Generate: none. Stale: none. Conventions: the **What is in it** table in `README.md` lists every skill and reviewer, and is updated in the same commit that adds or changes one.
